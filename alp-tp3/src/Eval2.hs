@@ -113,11 +113,11 @@ evalExp (Div e1 e2) = do
 evalExp (VarInc x) = do
   n <- lookfor x
   update x (n + 1)
-  return n
+  return (n + 1)
 evalExp (VarDec x) = do
   n <- lookfor x
   update x (n - 1)
-  return n
+  return (n - 1)
 
 evalExp BTrue = return True
 evalExp BFalse = return False
